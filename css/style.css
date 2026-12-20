@@ -57,12 +57,13 @@ ul { margin: 0; padding: 0; list-style: none; }
 @keyframes reveal { from { --o: 1; } }
 
 .stage {
-  --h1: clamp(60px, min(11.9cqw, 16.4svh), 240px);
+  --h1: clamp(56px, min(12.2cqw, 23svh), 330px);
   /* Край фотографии привязан к буквам: он отстоит от начала заголовка
      на --edge кеглей, поэтому разрез проходит по одним и тем же буквам
      на любом экране. */
-  --edge: 4.75;
-  --cut-x: max(var(--pad) + var(--h1) * var(--edge), 46cqw);
+  --edge: 4.62;
+  --fit: 1.0674;       /* вторая строка крупнее, чтобы обе были одной ширины */
+  --cut-x: calc(var(--pad) + var(--h1) * var(--edge));
   --line: calc(var(--cut-x) + (100cqw - var(--cut-x)) * var(--o));
   position: relative;
   isolation: isolate;
@@ -168,8 +169,12 @@ ul { margin: 0; padding: 0; list-style: none; }
 /* ---------- заголовок и текст ---------- */
 
 .lead {
-  margin-top: auto;
-  padding: 12px var(--pad) clamp(26px, 5.4svh, 60px);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(20px, 4svh, 48px);
+  padding: clamp(6px, 1.6svh, 20px) var(--pad) clamp(26px, 5svh, 56px);
 }
 
 .headline {
@@ -187,11 +192,12 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 
 .headline span { display: block; white-space: nowrap; }
+.headline span + span { font-size: calc(1em * var(--fit)); }
 
 .lead__text {
   max-width: 31em;
-  margin: clamp(10px, 1.6svh, 18px) 0 clamp(20px, 3.4svh, 34px);
-  font-size: clamp(16px, 1.3cqw, 19px);
+  margin: 0 0 clamp(18px, 3.2svh, 32px);
+  font-size: clamp(16px, 1.3cqw, 20px);
   font-weight: 500;
   line-height: 1.48;
 }
@@ -209,6 +215,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   min-height: 58px;
   padding: 0 30px;
   border: 2px solid var(--ink);
+  border-radius: 14px;
   font: 700 17px/1 var(--text);
   transition: background-color .2s ease, color .2s ease;
 }
@@ -235,64 +242,54 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 @keyframes settle { from { opacity: 0; } }
 
-/* ---------- преимущества ---------- */
+/* ---------- преимущества ----------
+   Без иконок: крупное слово — о чём речь, рядом короткий ответ. */
 
 .perks {
+  --key: clamp(34px, min(3.5cqw, 6.2svh), 62px);
   background: var(--ink);
-  color: var(--mist);
+  color: var(--white);
 }
 
 .perks ul {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  padding: 0 var(--pad);
+  grid-template-columns: repeat(4, auto);
+  justify-content: space-between;
+  gap: 0 24px;
+  padding: clamp(18px, 3svh, 30px) var(--pad) clamp(20px, 3.3svh, 32px);
 }
 
 .perks li {
   display: flex;
-  align-items: flex-start;
-  gap: 16px;
-  padding: clamp(18px, 2.9svh, 28px) 24px clamp(20px, 3.1svh, 30px);
-}
-
-.perks li:first-child { padding-left: 0; }
-.perks li:last-child { padding-right: 0; }
-.perks li + li { border-left: 1px solid rgb(220 232 234 / .16); }
-
-.perks svg {
-  flex: none;
-  width: 30px;
-  height: 30px;
-  margin-top: 1px;
-  fill: none;
-  stroke: var(--signal);
-  stroke-width: 1.7;
-  stroke-linecap: square;
-  stroke-linejoin: miter;
+  align-items: center;
+  gap: clamp(10px, 1cqw, 16px);
 }
 
 .perks strong {
-  display: block;
-  font: 700 27px/1 var(--display);
-  letter-spacing: .015em;
-  color: var(--white);
+  font: 800 var(--key) / .84 var(--display);
+  letter-spacing: .01em;
+  text-transform: uppercase;
+  color: var(--signal);
 }
 
 .perks span {
-  display: block;
-  margin-top: 6px;
-  font-size: 14.5px;
-  line-height: 1.35;
-  color: rgb(220 232 234 / .74);
+  font-size: clamp(14.5px, 1.08cqw, 17px);
+  font-weight: 500;
+  line-height: 1.22;
 }
 
 /* ---------- низкие экраны ноутбуков ---------- */
 
 @media (min-width: 721px) and (max-height: 760px) {
-  .stage { --h1: clamp(60px, min(11.9cqw, 15svh), 240px); }
-  .lead { padding-bottom: 24px; }
-  .lead__text { margin: 8px 0 18px; }
+  .lead__text { margin-bottom: 16px; }
   .btn { min-height: 52px; }
+}
+
+/* ---------- узкие ноутбуки и планшеты: ответ под словом ---------- */
+
+@media (min-width: 721px) and (max-width: 1240px) {
+  .perks li { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .perks br { display: none; }
 }
 
 /* ---------- меню сворачивается ---------- */
@@ -382,14 +379,11 @@ ul { margin: 0; padding: 0; list-style: none; }
   }
 }
 
-/* ---------- планшет: преимущества в два ряда ---------- */
+/* ---------- вертикальный планшет ---------- */
 
-@media (min-width: 721px) and (max-width: 980px) {
-  .perks ul { grid-template-columns: 1fr 1fr; }
-  .perks li { padding-block: 20px; }
-  .perks li:nth-child(odd) { padding-left: 0; border-left: 0; }
-  .perks li:nth-child(even) { padding-right: 0; }
-  .perks li:nth-child(n + 3) { border-top: 1px solid rgb(220 232 234 / .16); }
+@media (min-width: 721px) and (max-aspect-ratio: 1/1) {
+  .lead { justify-content: flex-end; }
+  .perks ul { grid-template-columns: 1fr 1fr; gap: 22px 24px; }
 }
 
 /* ---------- телефон: фото сверху, поле снизу ---------- */
@@ -400,7 +394,7 @@ ul { margin: 0; padding: 0; list-style: none; }
     animation: none;
   }
 
-  .stage { --h1: 14.8cqw; }
+  .stage { --h1: 14.6cqw; }
 
   .photo {
     inset: 0 0 auto;
@@ -445,9 +439,9 @@ ul { margin: 0; padding: 0; list-style: none; }
 
   /* первая строка заголовка лежит на фотографии, остальные — на жёлтом */
   .lead {
-    margin-top: 0;
+    display: block;
     padding-top: calc(var(--photo-h) - var(--h1) * .86);
-    padding-bottom: 18px;
+    padding-bottom: 20px;
   }
 
   .headline {
@@ -459,7 +453,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   }
 
   .lead__text {
-    margin: 8px 0 18px;
+    margin: 10px 0 18px;
     font-size: 16px;
     line-height: 1.42;
   }
@@ -467,29 +461,23 @@ ul { margin: 0; padding: 0; list-style: none; }
   .actions { flex-direction: column; gap: 10px; }
   .btn { min-height: 54px; width: 100%; font-size: 16.5px; }
 
+  .perks { --key: clamp(27px, 8.2cqw, 34px); }
+
   .perks ul {
     grid-template-columns: 1fr 1fr;
-    padding: 2px var(--pad) calc(4px + env(safe-area-inset-bottom));
+    justify-content: stretch;
+    gap: 16px 14px;
+    padding: 18px var(--pad) calc(18px + env(safe-area-inset-bottom));
   }
 
-  .perks li {
-    align-items: center;
-    gap: 10px;
-    min-height: 60px;
-    padding: 12px 0 12px 14px;
-  }
-
-  .perks li:nth-child(odd) { padding-left: 0; padding-right: 14px; border-left: 0; }
-  .perks li:nth-child(n + 3) { border-top: 1px solid rgb(220 232 234 / .16); }
-
-  .perks svg { width: 24px; height: 24px; margin: 0; }
-  .perks strong { font-size: clamp(19px, 5.6cqw, 22px); line-height: 1.02; }
-  .perks span { display: none; }
+  .perks li { flex-direction: column; align-items: flex-start; gap: 5px; }
+  .perks br { display: none; }
+  .perks span { font-size: 13.5px; }
 }
 
 /* высокие телефоны: свободное место отдаём фотографии */
 @media (max-width: 720px) and (min-height: 830px) {
-  .hero { --photo-h: clamp(220px, 40svh, 380px); }
+  .hero { --photo-h: clamp(220px, 45svh, 420px); }
 }
 
 /* ---------- доступность ---------- */
