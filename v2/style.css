@@ -1,0 +1,554 @@
+/* BUILDCON — первый экран, вариант 2
+   Центральная композиция: башня стоит по центру сумеречного неба,
+   заголовок одной строкой сверху, преимущества — выноски на самом здании. */
+
+:root {
+  --signal: #FFC61A;
+  --ink: #0A2430;
+  --dusk: #1B5266;
+  --mist: #DCE8EA;
+  --white: #fff;
+
+  --display: 'Sofia Sans Extra Condensed', 'Arial Narrow', sans-serif;
+  --text: 'Sofia Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --pad: clamp(20px, 3.9vw, 64px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--white);
+  font: 400 17px/1.5 var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+ul { margin: 0; padding: 0; list-style: none; }
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+
+/* ---------- каркас ---------- */
+
+.hero {
+  --H: max(100svh, 640px);
+  --IH: calc(var(--H) * 1.06);         /* фото чуть выше экрана: луна уходит из-под заголовка */
+  --W: calc(var(--IH) * .667);         /* ширина фотографии при такой высоте */
+  --shift: calc(var(--W) * .05);       /* сдвиг, чтобы башня встала точно по центру */
+  --T: 0px;                            /* отступ фотографии сверху */
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  height: var(--H);
+  overflow: hidden;
+  background: #1b5a7a;                 /* цвет верхней кромки фотографии */
+}
+
+/* ---------- небо ---------- */
+
+.sky {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.sky img {
+  position: absolute;
+  top: var(--T);
+  left: 50%;
+  width: var(--W);
+  height: var(--IH);
+  max-width: none;
+  transform: translateX(calc(-50% + var(--shift)));
+}
+
+/* крайний столбец фотографии, растянутый до края экрана */
+.sky__fill {
+  position: absolute;
+  top: var(--T);
+  height: var(--IH);
+  background: url(../assets/tower.webp) no-repeat 0 0 / 6000% 100%;
+}
+
+.sky__fill--left {
+  left: 0;
+  right: calc(50% + var(--W) / 2 - var(--shift) - 2px);
+}
+
+.sky__fill--right {
+  left: calc(50% + var(--W) / 2 + var(--shift) - 2px);
+  right: 0;
+  background-position: 100% 0;
+}
+
+.sky::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgb(10 36 48 / .62), rgb(10 36 48 / .18) 26%, rgb(10 36 48 / .2) 46%, rgb(10 36 48 / .78) 78%, rgb(10 36 48 / .96));
+}
+
+/* ---------- шапка ---------- */
+
+.top {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 24px;
+  padding: clamp(14px, 2.6svh, 26px) var(--pad);
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  font: 800 31px/1 var(--display);
+  letter-spacing: .045em;
+}
+
+.logo svg { fill: var(--signal); flex: none; }
+
+.nav__list {
+  display: flex;
+  gap: clamp(18px, 2.2cqw, 34px);
+  font-weight: 600;
+  font-size: clamp(15px, 1.1cqw, 18px);
+}
+
+.nav__list a {
+  display: block;
+  padding: 10px 0;
+  background: linear-gradient(var(--signal), var(--signal)) 0 calc(100% - 6px) / 0 2px no-repeat;
+  transition: background-size .25s ease;
+}
+
+.nav__list a:hover,
+.nav__list a:focus-visible { background-size: 100% 2px; }
+
+.nav__contacts { display: none; }
+
+.contacts {
+  justify-self: end;
+  display: flex;
+  align-items: baseline;
+  gap: clamp(14px, 1.6cqw, 26px);
+}
+
+.contacts__phone {
+  font: 800 28px/1 var(--display);
+  letter-spacing: .03em;
+}
+
+.contacts__mail { font-size: 15px; opacity: .86; }
+.contacts a:hover { color: var(--signal); opacity: 1; }
+
+.call, .burger { display: none; }
+
+/* ---------- заголовок ---------- */
+
+.lead {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(4px, 1.2svh, 14px) var(--pad) clamp(24px, 4.6svh, 48px);
+  text-align: center;
+}
+
+.headline {
+  margin: 0;
+  font: 800 min(8.05cqw, 12.4svh) / .9 var(--display);
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--signal);
+  animation: rise .9s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(.18em); }
+}
+
+/* ---------- выноски ---------- */
+
+.pins {
+  --key: clamp(32px, min(3.3cqw, 6.4svh), 58px);
+  position: absolute;
+  top: var(--T);
+  left: 50%;
+  width: var(--W);
+  height: var(--IH);
+  transform: translateX(calc(-50% + var(--shift)));
+  pointer-events: none;
+  text-align: left;
+}
+
+.pin {
+  --reach: 16;                         /* до какой отметки по ширине фото тянется линия */
+  position: absolute;
+  left: calc(var(--x) * 1%);
+  top: calc(var(--y) * 1%);
+  pointer-events: auto;
+  animation: appear .7s ease both;
+}
+
+.pin:nth-child(1) { animation-delay: .55s; }
+.pin:nth-child(2) { animation-delay: .7s; }
+.pin:nth-child(3) { animation-delay: .85s; }
+.pin:nth-child(4) { animation-delay: 1s; }
+
+@keyframes appear { from { opacity: 0; } }
+
+.pin--left  { --len: calc((var(--x) - 14) * var(--W) / 100); }
+.pin--right { --len: calc((80 - var(--x)) * var(--W) / 100); }
+
+/* точка на здании */
+.pin__dot {
+  position: absolute;
+  left: -5px;
+  top: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--signal);
+}
+
+.pin__dot::after {
+  content: '';
+  position: absolute;
+  inset: -7px;
+  border: 1.5px solid var(--signal);
+  border-radius: 50%;
+  animation: ping 2.8s cubic-bezier(.2, .6, .3, 1) infinite;
+}
+
+.pin:nth-child(2) .pin__dot::after { animation-delay: .7s; }
+.pin:nth-child(3) .pin__dot::after { animation-delay: 1.4s; }
+.pin:nth-child(4) .pin__dot::after { animation-delay: 2.1s; }
+
+@keyframes ping {
+  0% { transform: scale(.4); opacity: .9; }
+  70%, 100% { transform: scale(1.7); opacity: 0; }
+}
+
+/* линия от точки к подписи */
+.pin::before {
+  content: '';
+  position: absolute;
+  top: -.5px;
+  height: 1px;
+  width: var(--len);
+  background: rgb(255 255 255 / .55);
+}
+
+.pin--left::before { right: 0; }
+.pin--right::before { left: 0; }
+
+.pin__label {
+  position: absolute;
+  top: calc(var(--key) * -.42);
+  width: max-content;
+}
+
+.pin--left .pin__label { right: calc(var(--len) + 14px); text-align: right; }
+.pin--right .pin__label { left: calc(var(--len) + 14px); }
+
+.pin__label strong {
+  display: block;
+  font: 800 var(--key) / .84 var(--display);
+  letter-spacing: .01em;
+  text-transform: uppercase;
+  color: var(--signal);
+}
+
+.pin__label > span {
+  display: block;
+  margin-top: 7px;
+  font-size: clamp(14.5px, 1.08cqw, 17px);
+  font-weight: 500;
+  line-height: 1.24;
+}
+
+/* ---------- описание и кнопки ---------- */
+
+.cta { animation: appear .8s ease .35s both; }
+
+.cta__text {
+  max-width: 62em;
+  margin: 0 auto clamp(14px, 2.2svh, 22px);
+  font-size: clamp(16px, 1.25cqw, 19px);
+  font-weight: 500;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.btn {
+  --x: 50%;
+  --y: 100%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 58px;
+  padding: 0 30px;
+  border: 2px solid var(--signal);
+  border-radius: 14px;
+  font: 700 17px/1 var(--text);
+  transition: color .3s ease, border-color .3s ease, transform .2s ease, background-color 0s;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: var(--x);
+  top: var(--y);
+  width: 260%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--fill);
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform .6s cubic-bezier(.22, 1, .36, 1);
+}
+
+.btn--solid { --fill: var(--white); background: var(--signal); color: var(--ink); }
+
+.btn--line {
+  --fill: var(--white);
+  border-color: rgb(255 255 255 / .7);
+  background: rgb(10 36 48 / .35);
+  -webkit-backdrop-filter: blur(10px);
+          backdrop-filter: blur(10px);
+}
+
+@media (hover: hover) {
+  .btn:hover::before { transform: translate(-50%, -50%) scale(1); }
+  /* когда круг закрыл кнопку, под ним меняется и сам фон: по краю не остаётся каймы */
+  .btn:hover { background-color: var(--fill); transition-delay: 0s, 0s, 0s, .45s; }
+  .btn--solid:hover { border-color: var(--white); }
+  .btn--line:hover { color: var(--ink); border-color: var(--white); }
+}
+
+.btn:active { transform: scale(.97); }
+
+/* ---------- низкие экраны ноутбуков ---------- */
+
+@media (min-width: 721px) and (min-aspect-ratio: 1/1) and (max-height: 760px) {
+  .lead { padding-bottom: 20px; }
+  .cta__text { margin-bottom: 12px; }
+  .btn { min-height: 52px; }
+  .pin__label > span { margin-top: 5px; line-height: 1.2; }
+}
+
+/* ---------- меню сворачивается ---------- */
+
+@media (max-width: 1100px) {
+  .top { position: relative; z-index: 10; grid-template-columns: 1fr auto auto; gap: 14px; }
+
+  .logo, .burger, .call, .contacts { position: relative; z-index: 2; }
+  .logo { grid-column: 1; grid-row: 1; justify-self: start; }
+  .contacts__mail { display: none; }
+
+  .burger {
+    display: grid;
+    place-content: center;
+    gap: 7px;
+    width: 48px;
+    height: 48px;
+    margin-right: -10px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--white);
+    cursor: pointer;
+  }
+
+  .burger span {
+    display: block;
+    width: 28px;
+    height: 2px;
+    background: currentColor;
+    transition: transform .3s ease;
+  }
+
+  .menu-open .burger span:first-child { transform: translateY(4.5px) rotate(45deg); }
+  .menu-open .burger span:last-child { transform: translateY(-4.5px) rotate(-45deg); }
+
+  .nav {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 32px;
+    padding: 104px var(--pad) 36px;
+    overflow-y: auto;
+    background: var(--ink);
+    visibility: hidden;
+    opacity: 0;
+  }
+
+  .menu-anim .nav { transition: opacity .25s ease, visibility 0s linear .25s; }
+
+  .menu-open .nav {
+    visibility: visible;
+    opacity: 1;
+    transition-delay: 0s;
+  }
+
+  .menu-open { overflow: hidden; }
+  .menu-open .contacts, .menu-open .call { visibility: hidden; }
+
+  .nav__list {
+    flex-direction: column;
+    gap: 4px;
+    font: 800 clamp(46px, 13vw, 76px) / 1 var(--display);
+    text-transform: uppercase;
+  }
+
+  .nav__list a { padding: 6px 0; background: none; }
+  .nav__list a:hover { color: var(--signal); }
+
+  .nav__contacts {
+    display: grid;
+    gap: 6px;
+    padding-top: 24px;
+    border-top: 1px solid rgb(220 232 234 / .2);
+    font-size: 16px;
+    color: var(--mist);
+  }
+
+  .nav__contacts a:first-child {
+    font: 800 34px/1.1 var(--display);
+    letter-spacing: .03em;
+    color: var(--signal);
+  }
+}
+
+/* ---------- телефон и вертикальный планшет ----------
+   Сбоку от башни места нет, поэтому выноски превращаются
+   в четыре стеклянные плашки в два ряда. */
+
+@media (max-width: 720px), (max-aspect-ratio: 1/1) {
+  /* фото меньше и ниже: луна, краны и верх башни видны между заголовком и плашками */
+  .hero {
+    --hl: min(15.4cqw, 11svh);         /* кегль заголовка */
+    --IH: calc(var(--H) * .66);
+    /* луна встаёт сразу под второй строкой заголовка */
+    --T: calc(86px + var(--hl) * 1.76 - var(--IH) * .22);
+    --shift: calc(var(--W) * .05);
+  }
+
+  .sky::after {
+    background:
+      linear-gradient(180deg, rgb(10 36 48 / .66), rgb(10 36 48 / .16) 24%, rgb(10 36 48 / .1) 47%, rgb(10 36 48 / .88) 62%, var(--ink) 72%);
+  }
+
+  .top { padding: 12px var(--pad); }
+  .logo { font-size: 27px; }
+  .logo svg { width: 24px; height: 24px; }
+  .contacts { display: none; }
+
+  .call {
+    display: grid;
+    place-content: center;
+    width: 48px;
+    height: 48px;
+  }
+
+  .call svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linejoin: round;
+  }
+
+  .lead { padding: 4px var(--pad) calc(20px + env(safe-area-inset-bottom)); }
+
+  .headline {
+    font-size: var(--hl);
+    line-height: .88;
+    white-space: normal;
+  }
+
+  .headline span { display: block; white-space: nowrap; }
+
+  .pins {
+    --key: clamp(24px, 7cqw, 32px);
+    position: static;
+    width: 100%;
+    max-width: 520px;
+    height: auto;
+    margin-top: auto;
+    transform: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    pointer-events: auto;
+  }
+
+  .pin {
+    position: static;
+    padding: 11px 12px 12px;
+    border: 1px solid rgb(255 255 255 / .16);
+    border-radius: 14px;
+    background: rgb(10 36 48 / .46);
+    -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+  }
+
+  /* порядок как в первом варианте: цена, срок, бригады, гарантия */
+  .pin:nth-child(4) { order: 1; }
+  .pin:nth-child(2) { order: 2; }
+  .pin:nth-child(1) { order: 3; }
+  .pin:nth-child(3) { order: 4; }
+
+  .pin::before, .pin__dot { display: none; }
+
+  .pin__label,
+  .pin--left .pin__label,
+  .pin--right .pin__label { position: static; width: auto; text-align: left; }
+
+  .pin__label > span {
+    margin-top: 4px;
+    font-size: clamp(12.5px, 3.45cqw, 14px);
+    line-height: 1.25;
+  }
+
+  .pin__label br, .pin__label .wide { display: none; }
+
+  .cta { width: 100%; max-width: 520px; margin-top: 14px; }
+  .cta__text { margin-bottom: 14px; font-size: 16px; line-height: 1.42; }
+
+  .actions { flex-direction: column; gap: 10px; }
+  .btn { min-height: 54px; width: 100%; font-size: 16.5px; }
+}
+
+/* ---------- доступность ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

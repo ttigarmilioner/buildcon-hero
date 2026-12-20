@@ -209,6 +209,11 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 
 .btn {
+  --x: 50%;
+  --y: 100%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -217,13 +222,37 @@ ul { margin: 0; padding: 0; list-style: none; }
   border: 2px solid var(--ink);
   border-radius: 14px;
   font: 700 17px/1 var(--text);
-  transition: background-color .2s ease, color .2s ease;
+  transition: color .3s ease, transform .2s ease, background-color 0s;
 }
 
-.btn--solid { background: var(--ink); color: var(--white); }
-.btn--solid:hover { background: var(--dusk); border-color: var(--dusk); }
+/* Заливка расходится кругом из точки, где курсор вошёл в кнопку,
+   и уходит туда, где он её покинул (координаты ставит js/hover.js). */
+.btn::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: var(--x);
+  top: var(--y);
+  width: 260%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--fill);
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform .6s cubic-bezier(.22, 1, .36, 1);
+}
 
-.btn--line:hover { background: var(--ink); color: var(--signal); }
+.btn--solid { --fill: var(--white); background: var(--ink); color: var(--white); }
+.btn--line { --fill: var(--ink); }
+
+@media (hover: hover) {
+  .btn:hover::before { transform: translate(-50%, -50%) scale(1); }
+  /* когда круг закрыл кнопку, под ним меняется и сам фон: по краю не остаётся каймы */
+  .btn:hover { background-color: var(--fill); transition-delay: 0s, 0s, .45s; }
+  .btn--solid:hover { color: var(--ink); }
+  .btn--line:hover { color: var(--white); }
+}
+
+.btn:active { transform: scale(.97); }
 
 /* подпись к фотографии — вертикально вдоль правого края */
 .caption {

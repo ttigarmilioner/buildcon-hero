@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>BUILDCON — строим заводы, склады и дома</title>
+  <meta name="description" content="BUILDCON — генеральный подрядчик полного цикла. Проектируем, строим и сдаём объекты под ключ в Москве и области.">
+  <meta name="theme-color" content="#0A2430">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' fill='%23FFC61A'/%3E%3Cpath fill='%230A2430' d='M5 5h18v4.5h-6.5v9H23V23H5v-4.5h6.5v-9H5z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;500;600;700&family=Sofia+Sans+Extra+Condensed:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="../assets/tower.webp">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="hero">
+
+  <!-- Небо: фотография стоит по центру, а её крайние столбцы растянуты до краёв экрана -->
+  <div class="sky" aria-hidden="true">
+    <div class="sky__fill sky__fill--left"></div>
+    <div class="sky__fill sky__fill--right"></div>
+    <img src="../assets/tower.webp" width="683" height="1024" alt="">
+  </div>
+
+  <header class="top">
+    <nav class="nav" id="nav" aria-label="Основное меню">
+      <ul class="nav__list">
+        <li><a href="#services">Услуги</a></li>
+        <li><a href="#projects">Объекты</a></li>
+        <li><a href="#about">О компании</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+      </ul>
+      <div class="nav__contacts">
+        <a href="tel:+74951234567">+7 (495) 123-45-67</a>
+        <a href="mailto:info@buildcon.ru">info@buildcon.ru</a>
+        <span>Ежедневно с 8:00 до 20:00</span>
+      </div>
+    </nav>
+
+    <a class="logo" href="#" aria-label="BUILDCON, на главную">
+      <svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true"><path d="M2 2h24v6h-9v12h9v6H2v-6h9V8H2z"/></svg>
+      <span>BUILDCON</span>
+    </a>
+
+    <div class="contacts">
+      <a class="contacts__mail" href="mailto:info@buildcon.ru">info@buildcon.ru</a>
+      <a class="contacts__phone" href="tel:+74951234567">+7 (495) 123-45-67</a>
+    </div>
+
+    <a class="call" href="tel:+74951234567" aria-label="Позвонить: +7 495 123-45-67">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+    </a>
+
+    <button class="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="Открыть меню">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <main class="lead">
+    <h1 class="headline"><span>Строим заводы,</span> <span>склады и дома</span></h1>
+
+    <!-- Преимущества — выноски, привязанные к точкам на здании -->
+    <ul class="pins" aria-label="Почему выбирают нас">
+      <li class="pin pin--right" style="--x: 60; --y: 45.5">
+        <i class="pin__dot"></i>
+        <div class="pin__label"><strong>Бригады</strong><span>Свои<span class="wide"> люди и техника</span>,<br> без субподряда</span></div>
+      </li>
+      <li class="pin pin--left" style="--x: 41.6; --y: 54.6">
+        <i class="pin__dot"></i>
+        <div class="pin__label"><strong>Срок</strong><span>Просрочка<span class="wide">&nbsp;—</span><br> за&nbsp;наш счёт</span></div>
+      </li>
+      <li class="pin pin--right" style="--x: 65; --y: 66">
+        <i class="pin__dot"></i>
+        <div class="pin__label"><strong>Гарантия</strong><span>10&nbsp;лет на <span class="wide">несущий</span><br> каркас<span class="wide"> и кровлю</span></span></div>
+      </li>
+      <li class="pin pin--left" style="--x: 27; --y: 68.5">
+        <i class="pin__dot"></i>
+        <div class="pin__label"><strong>Цена</strong><span>Фиксируем<br> в&nbsp;договоре</span></div>
+      </li>
+    </ul>
+
+    <div class="cta">
+      <p class="cta__text">Генеральный подрядчик полного цикла. С&nbsp;2008&nbsp;года проектируем, строим и&nbsp;сдаём объекты под&nbsp;ключ в&nbsp;Москве и&nbsp;области.</p>
+      <div class="actions">
+        <a class="btn btn--solid" href="#estimate">Рассчитать стоимость</a>
+        <a class="btn btn--line" href="#projects">Смотреть объекты</a>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="../js/menu.js"></script>
+<script src="../js/hover.js"></script>
+</body>
+</html>
